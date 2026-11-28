@@ -1,6 +1,7 @@
 package dev.aaronhowser.mods.aaron
 
 import dev.aaronhowser.mods.aaron.config.ServerConfig
+import dev.aaronhowser.mods.aaron.registry.actual.AaronAttributes
 import dev.aaronhowser.mods.aaron.registry.actual.AaronCriterionTriggers
 import dev.aaronhowser.mods.aaron.registry.actual.AaronLootPoolEntryTypes
 import net.minecraft.resources.ResourceLocation
@@ -22,6 +23,7 @@ class AaronLib(
 		LOGGER.log(Level.INFO, "Arriving.")
 		LOGGER.log(Level.INFO, "On the scene.")
 
+		AaronAttributes.ATTRIBUTE_REGISTRY.register(MOD_BUS)
 		AaronLootPoolEntryTypes.LOOT_POOL_ENTRY_TYPE_REGISTRY.register(MOD_BUS)
 		AaronCriterionTriggers.TRIGGER_REGISTRY.register(MOD_BUS)
 

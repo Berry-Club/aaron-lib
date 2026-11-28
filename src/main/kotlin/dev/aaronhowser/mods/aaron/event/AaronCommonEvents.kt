@@ -4,6 +4,7 @@ import dev.aaronhowser.mods.aaron.AaronLib
 import dev.aaronhowser.mods.aaron.actor.LevelActor
 import dev.aaronhowser.mods.aaron.command.AaronCommands
 import dev.aaronhowser.mods.aaron.packet.AaronPacketRegister
+import dev.aaronhowser.mods.aaron.registry.actual.AaronAttributes
 import dev.aaronhowser.mods.aaron.registry.actual.AaronCriterionTriggers
 import dev.aaronhowser.mods.aaron.scheduler.SchedulerExtensions.getSchedulerRaw
 import net.minecraft.server.level.ServerLevel
@@ -12,6 +13,7 @@ import net.neoforged.bus.api.EventPriority
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
 import net.neoforged.neoforge.event.RegisterCommandsEvent
+import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
 import net.neoforged.neoforge.event.level.BlockEvent
 import net.neoforged.neoforge.event.tick.LevelTickEvent
@@ -33,6 +35,15 @@ object AaronCommonEvents {
 	@SubscribeEvent
 	fun registerPayloads(event: RegisterPayloadHandlersEvent) {
 		AaronPacketRegister.registerPayloads(event)
+	}
+
+	@SubscribeEvent
+	fun onEntityAttributeModification(event: EntityAttributeModificationEvent) {
+		for (entityType in event.types) {
+			if (!event.has(entityType, AaronAttributes.HORIZONTAL_AIR_DRAG)) {
+				event.add(entityType, AaronAttributes.HORIZONTAL_AIR_DRAG)
+			}
+		}
 	}
 
 	@SubscribeEvent

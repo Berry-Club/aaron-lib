@@ -1,6 +1,7 @@
 # 1.24.0
 
 - Removed entity predicate stuff because it sucks
+- Added an Air Drag attribute that's mixined to every living entity
 
 # 1.23.0
 
