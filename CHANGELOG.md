@@ -1,3 +1,7 @@
+# 1.24.1
+
+- Fixed compatibility issue with Relics
+
 # 1.24.0
 
 - Removed entity predicate stuff because it sucks
