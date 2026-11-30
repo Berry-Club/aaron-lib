@@ -30,6 +30,14 @@ public abstract class LivingEntityMixin {
 		AttributeInstance airDragAttribute = livingEntity.getAttribute(AaronAttributes.HORIZONTAL_AIR_DRAG);
 		if (airDragAttribute == null) return;
 
-		horizontalDrag.set((float) airDragAttribute.getValue());
+		double airDrag = airDragAttribute.getValue();
+		double defaultAirDrag = airDragAttribute
+			.getAttribute()
+			.value()
+			.getDefaultValue();
+
+		if (airDrag == defaultAirDrag) return;
+
+		horizontalDrag.set((float) airDrag);
 	}
 }
