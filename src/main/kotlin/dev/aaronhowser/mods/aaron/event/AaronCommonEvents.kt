@@ -37,15 +37,6 @@ object AaronCommonEvents {
 	}
 
 	@SubscribeEvent
-	fun onEntityAttributeModification(event: EntityAttributeModificationEvent) {
-		for (entityType in event.types) {
-			if (!event.has(entityType, AaronAttributes.HORIZONTAL_AIR_DRAG)) {
-				event.add(entityType, AaronAttributes.HORIZONTAL_AIR_DRAG)
-			}
-		}
-	}
-
-	@SubscribeEvent
 	fun onPlayerLoggedIn(event: PlayerEvent.PlayerLoggedInEvent) {
 		val name = event.entity.gameProfile.name
 		if (name.lowercase().contains("aaron")) {
