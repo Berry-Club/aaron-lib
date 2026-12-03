@@ -1,3 +1,7 @@
+# 1.24.2
+
+- Removed the attribute because I dont like it any more
+
 # 1.24.1
 
 - Fixed compatibility issue with Relics

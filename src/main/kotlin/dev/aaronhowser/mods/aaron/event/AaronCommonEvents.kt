@@ -4,7 +4,6 @@ import dev.aaronhowser.mods.aaron.AaronLib
 import dev.aaronhowser.mods.aaron.actor.LevelActor
 import dev.aaronhowser.mods.aaron.command.AaronCommands
 import dev.aaronhowser.mods.aaron.packet.AaronPacketRegister
-import dev.aaronhowser.mods.aaron.registry.actual.AaronAttributes
 import dev.aaronhowser.mods.aaron.registry.actual.AaronCriterionTriggers
 import dev.aaronhowser.mods.aaron.scheduler.SchedulerExtensions.getSchedulerRaw
 import net.minecraft.server.level.ServerLevel
