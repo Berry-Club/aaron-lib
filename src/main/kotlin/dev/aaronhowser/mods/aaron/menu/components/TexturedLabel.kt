@@ -25,7 +25,7 @@ open class TexturedLabel(
 
 	init {
 		active = false
-		updateDimensions(getMessage())
+		updateDimensions(message)
 	}
 
 	override fun getMessage(): Component {
@@ -33,7 +33,7 @@ open class TexturedLabel(
 	}
 
 	override fun renderWidget(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-		val currentMessage = getMessage()
+		val currentMessage = message
 		updateDimensions(currentMessage)
 
 		guiGraphics.blitSprite(
@@ -58,7 +58,7 @@ open class TexturedLabel(
 	}
 
 	override fun updateWidgetNarration(narrationOutput: NarrationElementOutput) {
-		narrationOutput.add(NarratedElementType.TITLE, getMessage())
+		narrationOutput.add(NarratedElementType.TITLE, message)
 	}
 
 	private fun updateDimensions(currentMessage: Component) {
